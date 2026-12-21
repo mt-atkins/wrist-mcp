@@ -56,6 +56,12 @@ An iCloud Drive Obsidian vault lives at `~/Library/Mobile Documents/iCloud~md~ob
 
 All tools are read-only and return both text and structured JSON.
 
+## On Glama
+
+[![Wrist MCP server on Glama](https://glama.ai/mcp/servers/mt-atkins/wrist-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mt-atkins/wrist-mcp)
+
+This server is listed in the [Glama MCP directory](https://glama.ai/mcp/servers/mt-atkins/wrist-mcp). There you can browse the four tools and their schemas and check the server's quality score before you install it.
+
 ## Develop
 
 ```sh
