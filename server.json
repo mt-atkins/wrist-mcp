@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mt-atkins/wrist-mcp",
+  "title": "Wrist",
+  "description": "Read-only search over Wrist voice notes (Apple Watch captures) saved to an Obsidian vault.",
+  "repository": {
+    "url": "https://github.com/mt-atkins/wrist-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://wrist.distyll.uk",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "wrist-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WRIST_VAULT",
+          "description": "Path to the Wrist folder inside your Obsidian vault",
+          "isRequired": true,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}

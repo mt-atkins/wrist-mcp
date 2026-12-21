@@ -18,16 +18,12 @@ Wrist is a voice-notes app for Apple Watch and iPhone: tap your Watch, say the t
 
 ## Install
 
-```sh
-git clone https://github.com/mt-atkins/wrist-mcp.git
-cd wrist-mcp
-npm install          # also builds dist/
-```
+The server is on npm as [`wrist-mcp`](https://www.npmjs.com/package/wrist-mcp), so `npx` can run it without a separate install.
 
 **Claude Code**
 
 ```sh
-claude mcp add wrist -- node "$PWD/dist/src/index.js" --vault "/path/to/your/vault/Wrist"
+claude mcp add wrist -- npx -y wrist-mcp --vault "/path/to/your/vault/Wrist"
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
@@ -36,11 +32,22 @@ claude mcp add wrist -- node "$PWD/dist/src/index.js" --vault "/path/to/your/vau
 {
   "mcpServers": {
     "wrist": {
-      "command": "node",
-      "args": ["/path/to/wrist-mcp/dist/src/index.js", "--vault", "/path/to/your/vault/Wrist"]
+      "command": "npx",
+      "args": ["-y", "wrist-mcp", "--vault", "/path/to/your/vault/Wrist"]
     }
   }
 }
+```
+
+Any other MCP client: run `npx -y wrist-mcp --vault "/path/to/your/vault/Wrist"` as a stdio server. It is in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.mt-atkins/wrist-mcp`.
+
+**From source**
+
+```sh
+git clone https://github.com/mt-atkins/wrist-mcp.git
+cd wrist-mcp
+npm install          # also builds dist/
+node dist/src/index.js --vault "/path/to/your/vault/Wrist"
 ```
 
 An iCloud Drive Obsidian vault lives at `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/<Vault>`. You can also set `WRIST_VAULT` instead of passing `--vault`.
@@ -70,6 +77,12 @@ npx @modelcontextprotocol/inspector node dist/src/index.js --vault /path/to/Wris
 ```
 
 The note format is defined by `ObsidianExporter.markdown(for:)` in the iOS app. `test/vault.test.ts` pins that format, so change both together.
+
+### Release
+
+1. Set the new version in `package.json`, in `server.json` (twice) and in `src/index.ts`. `node scripts/check-release.mjs` fails if they disagree.
+2. `npm publish` from a clean checkout of `main`.
+3. Push the tag (`git tag v0.1.1 && git push origin v0.1.1`). The "Publish to MCP Registry" workflow waits for that version on npm, then publishes `server.json` to the registry.
 
 ## License
 
