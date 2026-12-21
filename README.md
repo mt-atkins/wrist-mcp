@@ -4,6 +4,13 @@ Gives Claude Desktop, Claude Code or any MCP client read-only access to your Wri
 
 The iPhone app saves each capture to your Obsidian vault as a Markdown note (Settings › Obsidian, a Wrist Pro feature). This server runs on your Mac and reads those notes, so your captures don't go anywhere new. The server itself sends nothing over the network.
 
+## Get Wrist
+
+Wrist is a voice-notes app for Apple Watch and iPhone: tap your Watch, say the thought, and your iPhone transcribes it on device. It's free to capture; syncing captures to your Obsidian vault, which this server reads, is part of Wrist Pro, a one-time purchase.
+
+- [Wrist on the App Store](https://apps.apple.com/app/apple-store/id6816481616?pt=129065641&ct=wrist-mcp-readme&mt=8)
+- [wrist.distyll.uk](https://wrist.distyll.uk/) and the [set-up guide for this server](https://wrist.distyll.uk/support#mcp)
+
 ## Requirements
 
 - A Mac with [Node.js](https://nodejs.org) 20 or later
